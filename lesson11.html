@@ -472,7 +472,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- K0 법의 종류 한눈에 -->
-<section class="s" data-t="법의 종류">
+<section class="s" data-t="법의 종류" data-cases="mix">
 <style>
 .rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:6px}
 .rel .wc{text-align:center;padding:22px 20px 20px}
@@ -498,7 +498,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- K1 공법이 없다면 -->
-<section class="s" data-t="공법이 없다면?">
+<section class="s" data-t="공법이 없다면?" data-cases="public">
 <style>
 .nol h2{font-size:56px;padding-bottom:12px;margin-bottom:22px}
 .nol h2 u{text-decoration:none;background:rgba(240,211,106,.5);padding:0 10px}
@@ -529,7 +529,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- K2 사법이 없다면 -->
-<section class="s" data-t="사법이 없다면?">
+<section class="s" data-t="사법이 없다면?" data-cases="private">
 <div class="shelf"></div>
 <div class="paper nol">
 <h2>만약 <u>사법</u>이 없다면?</h2>
@@ -541,7 +541,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- K3 사회법이 없다면 -->
-<section class="s" data-t="사회법이 없다면?">
+<section class="s" data-t="사회법이 없다면?" data-cases="social">
 <div class="shelf"></div>
 <div class="paper nol">
 <h2>만약 <u>사회법</u>이 없다면?</h2>
@@ -602,7 +602,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- 9 민사 재판 당사자 -->
-<section class="s" data-t="민사 재판">
+<section class="s" data-t="민사 재판" data-cases="trial">
 <style>
 .pt{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px 24px;align-items:center;margin-top:24px}
 .pt .who{background:var(--rose);color:#fff;text-align:center;border-radius:4px;padding:10px 0;font-size:32px;white-space:nowrap;font-weight:700}
@@ -673,7 +673,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- 13 형사 재판 당사자 -->
-<section class="s" data-t="형사 재판">
+<section class="s" data-t="형사 재판" data-cases="trial">
 <div class="shelf"></div>
 <div class="paper">
 <svg class="bd" data-badge="4"></svg>
@@ -816,7 +816,7 @@ ul.dot li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;hei
 </section>
 
 <!-- 20 퀴즈 -->
-<section class="s" data-t="민사? 형사?">
+<section class="s" data-t="민사? 형사?" data-cases="trial">
 <style>
 .qz{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px 26px;align-items:center}
 .qz .wc{padding:18px 24px}.qz .wc p{font-size:33px}
@@ -1014,10 +1014,83 @@ function pick(S,u){
  p.onclick=function(ev){ev.stopPropagation();if(ev.target===p)p.remove()};
  p.querySelector('.nm').onclick=function(){p.querySelector('.who').textContent=nm};
  sc.onclick=function(){var on=!S.star[k];if(on)S.star[k]=true;else delete S.star[k];var v={};v[k]=on?true:null;S.o.upd('bonus/'+S.o.act.id,v).catch(function(e){alert('저장하지 못했어요: '+(e.message||e))});lab();draw(S)};
- p.querySelector('.hd').onclick=function(){if(confirm('이 쪽지를 화면에서 숨길까요?')){S.hid[u]=1;p.remove();draw(S)}};
+ var hd=p.querySelector('.hd');hd.onclick=function(){if(!hd.dataset.sure){hd.dataset.sure=1;hd.textContent='한 번 더 누르면 숨겨요';hd.style.background='#f3dcd8';hd.style.color='#a0262e';return}S.hid[u]=1;p.remove();draw(S)};
  p.querySelector('.cl').onclick=function(){p.remove()};
  S.box.appendChild(p);
 }
+})();
+</script>
+<style>
+.cz-btn{position:absolute;right:70px;top:26px;z-index:4;font:800 24px Pretendard,sans-serif;background:var(--gold);color:#fff;border:none;border-radius:30px;padding:8px 22px;cursor:pointer;box-shadow:0 3px 8px rgba(80,40,30,.25)}
+.cz-btn:hover{filter:brightness(1.08)}
+.cz{position:absolute;inset:0;z-index:8;background:rgba(30,8,10,.6);display:grid;place-items:center}
+.cz .bx{width:1180px;background:#fffdf9;border:4px solid var(--gold);border-radius:6px;padding:36px 56px 30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cz .no{display:inline-block;background:var(--rose);color:#fff;border-radius:30px;padding:2px 18px;font-size:24px;font-weight:800}
+.cz .tx{font-size:46px;line-height:1.45;font-weight:700;margin:18px 0 14px;word-break:keep-all}
+.cz .qq{font-size:32px;font-weight:800;color:var(--rose)}
+.cz .an{margin-top:16px;min-height:120px}
+.cz .an b{display:inline-block;font-family:"Gowun Batang",serif;font-size:44px;color:var(--ans);background:rgba(240,211,106,.45);padding:2px 18px;border-radius:4px}
+.cz .an p{font-size:30px;line-height:1.45;margin-top:10px;color:#4a2a24;word-break:keep-all}
+.cz .bt{display:flex;gap:14px;justify-content:center;margin-top:18px}
+.cz .bt button{font:700 26px Pretendard,sans-serif;border-radius:6px;border:2px solid var(--rose);background:#fffdf9;color:var(--wine);padding:8px 22px;cursor:pointer}
+.cz .bt button.m{background:var(--gold);border-color:var(--gold);color:#fff}
+</style>
+<script>
+/* 사례 뽑기: [사례 하나 더] → 맞혀 보기 → 정답. 리모컨(→, Space)으로도 넘길 수 있음 */
+(function(){
+var P={
+public:[
+ ["어린이 보호 구역에서 과속한 운전자가 범칙금을 냈어요.","도로 교통법","국가가 어린이의 안전을 위해 규칙을 정하고, 어기면 제재해요."],
+ ["편의점에서 과자 한 봉지를 몰래 가져가다 들켰어요.","형법 · 절도죄","물건값이 작아도 남의 물건을 훔치면 범죄예요."],
+ ["반려견과 산책하며 목줄을 안 했더니 과태료를 냈어요.","동물 보호법","다른 사람과 동물의 안전을 위해 국가가 정한 규칙이에요."],
+ ["만 17세가 되면 주민 등록증을 만들어야 해요.","주민 등록법","국가가 국민을 확인하고 관리하기 위한 법이에요."],
+ ["경찰이라도 영장 없이 함부로 우리 집을 뒤질 수 없어요.","헌법","국가 권력으로부터 국민의 자유를 지켜 줘요."],
+ ["초등학교와 중학교는 의무 교육이라 수업료를 내지 않아요.","헌법 · 교육 기본법","국가가 모든 국민이 교육받을 권리를 보장해요."],
+ ["길에 껌을 퉤 뱉으면 범칙금을 낼 수 있어요.","경범죄 처벌법","작은 일 같아도 모두가 쓰는 공간의 질서를 지키는 법이에요."],
+ ["돈을 벌면 나라에 세금을 내야 해요.","헌법(납세의 의무) · 세법","세금으로 학교, 도로, 소방서 같은 공공시설을 만들어요."]],
+private:[
+ ["친구에게 빌린 만화책을 잃어버렸어요. 물어 줘야 할까?","민법 · 손해 배상","남의 물건에 손해를 입혔다면 물어 줘야 해요."],
+ ["공놀이하다 이웃집 유리창을 깼어요.","민법 · 손해 배상","일부러 그런 게 아니어도 잘못으로 생긴 손해는 배상해요."],
+ ["우리 집 강아지가 옆집 사람을 물었어요.","민법 · 주인의 책임","동물이 남에게 피해를 주면 주인이 책임져요."],
+ ["할머니가 생일 선물로 자전거를 사 주셨어요. 이것도 법?","민법 · 증여","공짜로 주고받는 것도 '증여'라는 약속이에요!"],
+ ["부모님이 이사 갈 집을 구하며 계약서를 써요.","민법 · 계약","약속을 글로 남겨 서로의 권리와 의무를 분명히 해요."],
+ ["중학생이 부모님 몰래 산 비싼 게임기, 취소할 수 있을까?","민법 · 미성년자 보호","미성년자가 부모 동의 없이 한 계약은 취소할 수 있어요."],
+ ["층간 소음 때문에 위층과 아래층 이웃이 다퉈요.","민법 · 이웃 관계","이웃끼리 지나친 피해를 주지 않도록 법이 정해요."]],
+social:[
+ ["만 15세가 안 되면 원칙적으로 아르바이트를 할 수 없어요.","근로 기준법 (노동법)","어린 청소년이 일 때문에 건강과 학업을 잃지 않게 보호해요."],
+ ["알바생에게도 근로 계약서를 꼭 써 줘야 해요.","근로 기준법 (노동법)","시급, 일하는 시간을 미리 정해 일하는 사람을 보호해요."],
+ ["알바하다 다쳐도 산재 보험으로 치료비를 지원받아요.","산업 재해 보상 보험법 (사회 보장법)","일하다 다친 사람이 혼자 부담하지 않게 해요."],
+ ["산 지 일주일 된 이어폰이 고장! 교환이나 무상 수리를 요구해요.","소비자 기본법 (경제법)","힘이 약한 소비자를 기업으로부터 보호해요."],
+ ["라면 회사들이 몰래 짜고 함께 값을 올리면 처벌받아요.","공정 거래법 (경제법)","기업끼리 짜고 소비자에게 피해를 주지 못하게 막아요."],
+ ["만 65세 이상 어르신은 지하철을 무료로 타요.","노인 복지법 (사회 보장법)","국가가 어르신의 생활을 돕는 제도예요."],
+ ["엄마·아빠가 아기를 돌보려고 육아 휴직을 써요.","남녀 고용 평등법 (노동법)","일하는 부모가 일과 가정을 함께 지킬 수 있게 해요."]],
+trial:[
+ ["빌려준 100만 원을 돌려받고 싶어요.","민사 재판","개인 사이의 돈 문제 → 원고가 소송을 제기해요."],
+ ["남의 자전거를 훔친 사람이 붙잡혔어요.","형사 재판","범죄 → 검사가 기소하고, 판사가 죄와 형벌을 정해요."],
+ ["위층에서 물이 새서 우리 집 천장이 망가졌어요.","민사 재판","수리비(손해 배상)를 받고 싶은 개인 사이의 다툼이에요."],
+ ["술을 마시고 운전하다 경찰에 걸렸어요.","형사 재판","음주 운전은 다른 사람의 생명을 위협하는 범죄예요."],
+ ["학원비를 미리 냈는데 학원이 갑자기 문을 닫았어요.","민사 재판","낸 돈을 돌려 달라는 개인 사이의 다툼이에요."],
+ ["가게에서 물건을 훔치다 붙잡혔어요.","형사 재판","절도죄 → 국가(검사)가 처벌을 요구해요."],
+ ["목줄 없이 산책하던 강아지가 지나가던 사람을 물었어요.","둘 다 가능!","치료비를 받으려면 → 민사, 주인을 처벌하려면 → 형사"]]};
+P.mix=[].concat(P.public.map(function(c){return[c[0],'공법 · '+c[1],c[2]]}),P.private.map(function(c){return[c[0],'사법 · '+c[1],c[2]]}),P.social.map(function(c){return[c[0],'사회법 · '+c[1].replace(/ \(.*\)$/,''),c[2]]}));
+var Q={mix:"공법? 사법? 사회법?",public:"어떤 법이 관련될까?",private:"어떤 법이 관련될까?",social:"어떤 사회법일까?",trial:"민사 재판? 형사 재판?"};
+var deck={},cnt={},cur=null;
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function draw(k){if(!deck[k]||!deck[k].length){deck[k]=P[k].slice();for(var i=deck[k].length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[k][i];deck[k][i]=deck[k][j];deck[k][j]=t}}cnt[k]=(cnt[k]||0)+1;return deck[k].pop()}
+function open(sec){close();var k=sec.dataset.cases,c=draw(k),paper=sec.querySelector('.paper')||sec;
+ var o=document.createElement('div');o.className='cz lv-ui';
+ o.innerHTML='<div class="bx"><span class="no">생활 사례 '+cnt[k]+'</span><div class="tx">'+esc(c[0])+'</div><div class="qq">'+Q[k]+'</div><div class="an" hidden><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div><div class="bt"><button class="m sh">정답 보기</button><button class="nx">다른 사례</button><button class="cl">닫기</button></div></div>';
+ paper.appendChild(o);cur={o:o,sec:sec};
+ o.onclick=function(e){e.stopPropagation();if(e.target===o)close()};
+ o.querySelector('.sh').onclick=reveal;o.querySelector('.nx').onclick=function(){open(sec)};o.querySelector('.cl').onclick=close}
+function reveal(){if(!cur)return;cur.o.querySelector('.an').hidden=false;var b=cur.o.querySelector('.sh');if(b)b.remove()}
+function close(){if(cur){cur.o.remove();cur=null}}
+document.querySelectorAll('.s[data-cases]').forEach(function(sec){var b=document.createElement('button');b.className='cz-btn lv-ui';b.textContent='사례 하나 더 ▸';b.onclick=function(e){e.stopPropagation();open(sec)};(sec.querySelector('.paper')||sec).appendChild(b)});
+document.addEventListener('keydown',function(e){if(!cur)return;
+ if(!cur.sec.classList.contains('on')){close();return}
+ var k=e.key;if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].indexOf(k)>=0){e.preventDefault();e.stopPropagation();if(cur.o.querySelector('.an').hidden)reveal();else open(cur.sec)}
+ else if(['Escape','ArrowLeft','PageUp','Backspace','ArrowUp'].indexOf(k)>=0){e.preventDefault();e.stopPropagation();close()}},true);
+if(window.SLIDES)SLIDES.onChange(function(){close()});
 })();
 </script>
 <script>window.LIVE_CONFIG={"teacherEmail": "alstoa2026@gmail.com", "apiKey": "AIzaSyAQ3XgclmvpFrVVTZjr7RLrMO1P0FoBnfk", "authDomain": "social-live-1e218.firebaseapp.com", "databaseURL": "https://social-live-1e218-default-rtdb.asia-southeast1.firebasedatabase.app", "projectId": "social-live-1e218", "storageBucket": "social-live-1e218.firebasestorage.app", "messagingSenderId": "1005194895576", "appId": "1:1005194895576:web:68511145e78b618e9ff7ad"};</script>
